@@ -1,0 +1,15 @@
+-- ============================================================
+-- Script: InventoryHandler (ServerScriptService)
+-- ============================================================
+
+local Players = game:GetService("Players")
+local ServerScriptService = game:GetService("ServerScriptService")
+local InventoryManager = require(ServerScriptService:WaitForChild("InventoryManager"))
+
+Players.PlayerAdded:Connect(function(player)
+	InventoryManager.Criar(player)
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+	InventoryManager.Limpar(player)
+end)

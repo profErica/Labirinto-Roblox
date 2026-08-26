@@ -1,0 +1,8 @@
+{
+  "className": "Sound",
+  "properties": {
+    "SoundId": "rbxassetid://124368048071337",
+    "Volume": 0.3,
+    "Looped": true
+  }
+}
