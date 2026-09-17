@@ -1,0 +1,9 @@
+{
+  "Name": "echo_gong",
+  "className": "Sound",
+  "properties": {
+    "SoundId": "rbxassetid://81043362741688",
+    "Volume": 0.3,
+    "Looped": true
+  }
+}

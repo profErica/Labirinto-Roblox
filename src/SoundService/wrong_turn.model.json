@@ -1,8 +1,10 @@
 {
+  "Name": "wrong_turn",
   "className": "Sound",
   "properties": {
-    "SoundId":"rbxassetid://131214081591328",
-    "Volume": 0.2,
-    "Looped": true
+    "SoundId":"rbxassetid://138093805372594",
+    "Volume": 0.5,
+    "Looped": true,
+    "Playing": true
   }
 }

@@ -1,0 +1,9 @@
+{
+  "Name": "crime_time",
+  "className": "Sound",
+  "properties": {
+    "SoundId": "rbxassetid://134811166063705",
+    "Volume": 0.3,
+    "Looped": true
+  }
+}
