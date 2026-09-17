@@ -9,14 +9,28 @@ DadosLoja.Itens = {
 		Descricao = "Corra como o vento!",
 		PrecoEsferas = 20,
 		PrecoRobux = 10,
-		Imagem = "rbxassetid://131169990162105"
+		Imagem = "rbxassetid://106759861992346"
 	},
 	{
-		Nome = "Item Sem Foto",
-		Descricao = "Ainda vou escolher a imagem",
+		Nome = "Hamburguer da força",
+		Descricao = "Mate com 1 só golpe",
 		PrecoEsferas = 15,
-		PrecoRobux = 5,
-		Imagem = "" -- Se deixar string vazia, o script não dará erro de 'nil'
+		PrecoRobux = 10,
+		Imagem = "rbxassetid://117810772188324" 
+	},
+	{
+		Nome = "Poção de invisibilidade",
+		Descricao = "Suma por 20s!",
+		PrecoEsferas = 20,
+		PrecoRobux = 10,
+		Imagem = "rbxassetid://136946306454837"
+	},
+	{
+		Nome = "Espada Legendaria",
+		Descricao = "Tenha a sua própria espada!",
+		PrecoEsferas = 20,
+		PrecoRobux = 10,
+		Imagem = "rbxassetid://83250632767617"
 	}
 }
 
