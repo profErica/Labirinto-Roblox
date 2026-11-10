@@ -10,7 +10,10 @@ local Players = game:GetService("Players")
 local DadosLoja = require(ReplicatedStorage:WaitForChild("DadosLoja"))
 local DadosLabirinto = require(ReplicatedStorage:WaitForChild("DadosLabirinto"))
 
-local eventoCompra = ReplicatedStorage:FindFirstChild("EventoCompra") or Instance.new("RemoteEvent", ReplicatedStorage)
+local eventoCompra = ReplicatedStorage:FindFirstChild("EventoCompra") or Instance.new("RemoteEvent")
+eventoCompra.Name = "EventoCompra"
+eventoCompra.Parent = ReplicatedStorage
+
 local eventoColetar = ReplicatedStorage:WaitForChild("EventoColetarItem")
 
 -- ── FUNÇÃO AUXILIAR: ENTREGA DE ITENS ────────────────────────
@@ -25,13 +28,18 @@ end
 eventoCompra.OnServerEvent:Connect(function(player, nomeItem, quantidade, metodo)
 	-- Segurança: Garante números inteiros e positivos
 	quantidade = math.max(1, math.floor(quantidade or 1))
-	
+
 	local itemInfo = nil
 	for _, item in ipairs(DadosLoja.Itens) do
-		if item.Nome == nomeItem then itemInfo = item; break end
+		if item.Nome == nomeItem then
+			itemInfo = item
+			break
+		end
 	end
 
-	if not itemInfo then return end
+	if not itemInfo then
+		return
+	end
 
 	-- CASO 1: COMPRA COM ESFERAS (Processamento Imediato)
 	if metodo == "Esfera" then
@@ -62,7 +70,9 @@ end)
 -- Esta parte é obrigatória para compras de Robux funcionarem.
 MarketplaceService.ProcessReceipt = function(receiptInfo)
 	local player = Players:GetPlayerByUserId(receiptInfo.PlayerId)
-	if not player then return Enum.ProductPurchaseDecision.NotProcessedYet end
+	if not player then
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
 
 	-- Localiza qual item foi comprado pelo ID do Produto
 	local itemComprado = nil

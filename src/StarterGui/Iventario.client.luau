@@ -76,12 +76,24 @@ local i8 = criarSlot(8)
 
 local listaDeSlots = {i1, i2, i3, i4, i5, i6, i7, i8}
 
+-- TECLA E (Certifique-se de que o inventario existe no script)
+UserInputService.InputBegan:Connect(function(input, processed)
+	if processed then return end
+	if input.KeyCode == Enum.KeyCode.E then
+		print("Tentando abrir mochila...")
+		inventario.Visible = not inventario.Visible
+	end
+end)
 -----------------------------------------------------------
--- 4. LÓGICA DE COLETA E QUANTIDADE
+-- 4. LÓGICA DE COLETA, QUANTIDADE E USO
 -----------------------------------------------------------
 
+-- Criar o evento de usar se não existir
+local eventoUsar = ReplicatedStorage:FindFirstChild("EventoUsarItem") or Instance.new("RemoteEvent", ReplicatedStorage)
+eventoUsar.Name = "EventoUsarItem"
+
 local function adicionarItem(nomeDoItem, imagemID)
-	-- Busca se o item já existe na mochila para somar quantidade
+	-- 1. Tenta somar no item que já existe
 	for _, slot in ipairs(listaDeSlots) do
 		if slot.Image == imagemID then
 			local qtdLabel = slot:FindFirstChild("QtdLabel")
@@ -91,7 +103,7 @@ local function adicionarItem(nomeDoItem, imagemID)
 		end
 	end
 
-	-- Se for item novo, usa um slot vazio
+	-- 2. Se não tem, coloca num slot vazio
 	for _, slot in ipairs(listaDeSlots) do
 		if slot.Image == "" or slot.Image == "rbxassetid://0" then
 			slot.Image = imagemID
@@ -100,15 +112,31 @@ local function adicionarItem(nomeDoItem, imagemID)
 			return
 		end
 	end
+end 
+
+-- ── LÓGICA PARA CLICAR NO SLOT E USAR O ITEM ──
+for _, slot in ipairs(listaDeSlots) do
+	slot.MouseButton1Click:Connect(function()
+		local nome = slot:GetAttribute("ItemNome")
+		if nome and nome ~= "" then
+			local qtdLabel = slot:FindFirstChild("QtdLabel")
+			local valorAtual = tonumber(qtdLabel.Text:match("%d+")) or 1
+			
+			-- Avisa o servidor para aplicar o efeito (Velocidade)
+			eventoUsar:FireServer(nome)
+
+			-- Diminui a quantidade ou limpa o slot
+			if valorAtual > 1 then
+				qtdLabel.Text = "x" .. (valorAtual - 1)
+			else
+				slot.Image = ""
+				slot:SetAttribute("ItemNome", "")
+				qtdLabel.Text = ""
+			end
+		end
+	end)
 end
 
--- TECLA E
-UserInputService.InputBegan:Connect(function(input, processed)
-	if processed then return end
-	if input.KeyCode == Enum.KeyCode.E then
-		inventario.Visible = not inventario.Visible
-	end
-end)
-
-local evento = ReplicatedStorage:WaitForChild("EventoColetarItem")
-evento.OnClientEvent:Connect(adicionarItem)
+-- Conecta ao evento de coleta apenas UMA vez
+local eventoColeta = ReplicatedStorage:WaitForChild("EventoColetarItem")
+eventoColeta.OnClientEvent:Connect(adicionarItem)

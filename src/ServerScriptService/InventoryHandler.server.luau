@@ -1,10 +1,12 @@
 -- ============================================================
--- Script: InventoryHandler (ServerScriptService)
+-- Script: InventoryHandler (ServerScriptService) Esse script inicializa o inventário
 -- ============================================================
 
 local Players = game:GetService("Players")
 local ServerScriptService = game:GetService("ServerScriptService")
-local InventoryManager = require(ServerScriptService:WaitForChild("InventoryManager"))
+
+-- Usar script.Parent garante que ele ache o módulo na mesma pasta
+local InventoryManager = require(script.Parent:WaitForChild("InventoryManager"))
 
 Players.PlayerAdded:Connect(function(player)
 	InventoryManager.Criar(player)

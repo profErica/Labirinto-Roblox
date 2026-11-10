@@ -1,4 +1,4 @@
--- InventoryManager (ModuleScript)
+-- InventoryManager (ModuleScript) responsável por manter os itens na memória do servidor.
 
 local InventoryManager = {}
 local inventarios = {}

@@ -47,7 +47,7 @@ correcao.Enabled 	= false
 correcao.Parent 	= Lighting
 
 -- ── Som de alerta ─────────────────────────────────────────────
-local somPerseguidor = SoundService:WaitForChild("Night Killer")
+local somPerseguidor = SoundService:WaitForChild("crime_time")
 somPerseguidor.Looped = true
 somPerseguidor.Volume = 0.5 -- 50% do volume
 

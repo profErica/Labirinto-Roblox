@@ -85,7 +85,7 @@ end
 function Dados.inicializarStatusJogador(userId)
 	if not Dados.statusJogadores[userId] then
 		Dados.statusJogadores[userId] = {
-			esferasColetadas = 0,
+			esferasColetadas = 99,
 			mudouStatus = false,
 		}
 	end
